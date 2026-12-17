@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ndabney562.github.io/usmle-step1-2027-study-calculator/sitemap.xml

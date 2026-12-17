@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USMLE Step 1 2027 NBME EPC Pass-Safety &amp; Organ-System Calculator (Free)</title>
+  <meta name="description" content="Free 2027 USMLE Step 1 Pass/Fail readiness calculator. Check your ±4-point NBME CBSSA EPC pass safety, Free 120 benchmark, daily 40-Q UWorld/AMBOSS blocks, NBME vs. FSMB portal rules, and all 11 official organ-system weights." />
+  <meta property="og:title" content="USMLE Step 1 2027 NBME EPC Pass-Safety &amp; Organ-System Calculator (Free)" />
+  <meta property="og:description" content="Calculate your USMLE Step 1 ±4-point NBME EPC pass-safety floor, dedicated daily QBank blocks, and official 2026–2027 organ-system study hours." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #08131a;
+      --card: #0f1f2b;
+      --card-2: #152a3a;
+      --border: #214057;
+      --text: #eef6ff;
+      --muted: #9ab5c9;
+      --accent: #2dd4bf;
+      --gold: #f5b942;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #0e3440 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 20px; font-size: 13px; color: var(--muted);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(45,212,191,0.14); color: var(--accent);
+      border: 1px solid rgba(45,212,191,0.35);
+      padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 12px;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .nav-link { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--border); }
+    .nav-link:hover { color: var(--text); }
+    h1 { font-size: clamp(1.7rem, 3.3vw, 2.45rem); line-height: 1.18; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 1.02rem; max-width: 820px; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    }
+    .card h2 { font-size: 1.08rem; margin: 0 0 14px; color: var(--text); }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+    select, input[type="date"], input[type="number"] {
+      width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 15px; outline: none;
+    }
+    select:focus, input:focus { border-color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .range-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--accent); font-weight: 700; }
+    .nbme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .toggle-row {
+      display: flex; align-items: center; gap: 10px; margin-top: 14px;
+      background: var(--card-2); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      cursor: pointer; font-size: 13.5px;
+    }
+    .toggle-row input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi .k-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi .k-val { font-size: 1.4rem; font-weight: 800; margin-top: 4px; }
+    .kpi .k-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .status-pill {
+      display: inline-block; padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 12.5px; margin-bottom: 14px;
+    }
+    .ok { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+    .warn { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+    .bad { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+    .deadlines {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 18px;
+      background: rgba(45,212,191,0.08); border: 1px solid rgba(45,212,191,0.25);
+      border-radius: 12px; padding: 12px; font-size: 13px;
+    }
+    @media (max-width: 640px) { .deadlines { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+    th { text-align: left; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--border); font-size: 12px; }
+    td { padding: 8px 6px; border-bottom: 1px solid rgba(33,64,87,0.55); vertical-align: middle; }
+    .bar-bg { background: #0a1822; height: 8px; border-radius: 999px; overflow: hidden; min-width: 68px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px; }
+    .tier { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: rgba(45,212,191,0.15); color: var(--accent); }
+    .disc-box {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; color: var(--muted); margin-top: 14px;
+    }
+    .cta-box {
+      margin-top: 22px; background: linear-gradient(135deg, #122d3a 0%, #0b1922 100%);
+      border: 1px solid rgba(45,212,191,0.45); border-radius: 16px; padding: 22px;
+      display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+    }
+    @media (max-width: 720px) { .cta-box { grid-template-columns: 1fr; } }
+    .cta-box h3 { margin: 0 0 6px; font-size: 1.2rem; color: var(--accent); }
+    .cta-box p { margin: 0; color: var(--muted); font-size: 14px; }
+    .btn-col { display: flex; flex-direction: column; gap: 10px; min-width: 245px; }
+    .btn {
+      display: inline-block; text-align: center; text-decoration: none; font-weight: 700;
+      padding: 12px 18px; border-radius: 10px; font-size: 14.5px; transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #06151a; }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .faq { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .faq { grid-template-columns: 1fr; } }
+    .faq .card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--text); }
+    .faq .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="badge">USMLE Step 1 2027 • Pass/Fail Era • NBME / FSMB Ready</span>
+      <div class="nav-links">
+        <a class="nav-link" href="../cfa-2027-study-calculator/">CFA 2027 →</a>
+        <a class="nav-link" href="../pmp-2027-study-calculator/">PMP 2027 →</a>
+        <a class="nav-link" href="../nextgen-ube-2027-study-calculator/">NextGen UBE →</a>
+        <a class="nav-link" href="../lsat-2027-study-calculator/">LSAT 2027 →</a>
+      </div>
+    </div>
+
+    <h1>USMLE Step 1 2027 NBME EPC Pass-Safety &amp; Organ-System Calculator</h1>
+    <p class="sub">Check your ±4-point NBME CBSSA EPC pass-safety floor, calculate daily 40-question UWorld/AMBOSS blocks, verify your 2026–2027 NBME vs. FSMB portal &amp; fee rules, and allocate dedicated hours across all 11 official organ-system buckets.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Dedicated Schedule &amp; Portal</h2>
+        <label for="examDate">Target Step 1 Exam Date</label>
+        <input type="date" id="examDate" value="2027-04-15" />
+
+        <label for="pathway">Applicant Portal (Jan 2026+ Transition)</label>
+        <select id="pathway">
+          <option value="us" selected>US / Canadian LCME or COCA Student (MyUSMLE / NBME)</option>
+          <option value="img">IMG Outside US &amp; Canada (FSMB USMLE Portal)</option>
+        </select>
+
+        <label for="qbankRem">Remaining QBank Questions (UWorld / AMBOSS)</label>
+        <div class="range-row"><span>800 Qs</span><span id="qbankRemVal">3,200 Qs</span><span>4,500 Qs</span></div>
+        <input type="range" id="qbankRem" min="800" max="4500" step="100" value="3200" />
+
+        <label for="weeklyHrs">Dedicated Weekly Study Hours</label>
+        <div class="range-row"><span>20 hrs/wk</span><span id="weeklyHrsVal">55 hrs/wk</span><span>75 hrs/wk</span></div>
+        <input type="range" id="weeklyHrs" min="20" max="75" step="1" value="55" />
+
+        <h2 style="margin-top:20px;">2. NBME CBSSA ±4-Pt Pass-Safety Check</h2>
+        <label>Last 3 NBME CBSSA EPC Scores (%)</label>
+        <div class="nbme-grid">
+          <input type="number" id="nbme1" min="30" max="99" value="64" aria-label="NBME 1 EPC" />
+          <input type="number" id="nbme2" min="30" max="99" value="67" aria-label="NBME 2 EPC" />
+          <input type="number" id="nbme3" min="30" max="99" value="69" aria-label="NBME 3 EPC" />
+        </div>
+
+        <label for="free120">Official USMLE Free 120 Score (%)</label>
+        <div class="range-row"><span>45%</span><span id="free120Val">71%</span><span>95%</span></div>
+        <input type="range" id="free120" min="45" max="95" step="1" value="71" />
+
+        <label class="toggle-row">
+          <input type="checkbox" id="discToggle" checked />
+          <span><strong>Show Integrative Disciplines:</strong> Pathology 45–55% &amp; Physiology 30–40% reality check</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div id="safetyPill" class="status-pill ok">Go — Pass-Safe Zone</div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="k-label">NBME Avg EPC</div>
+            <div class="k-val" id="avgEpc">--</div>
+            <div class="k-sub">3-form average</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">±4-Pt Low Floor</div>
+            <div class="k-val" id="lowFloor">--</div>
+            <div class="k-sub">Target &gt; 61% floor</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Daily QBank</div>
+            <div class="k-val" id="dailyQs">--</div>
+            <div class="k-sub" id="dailyBlocks">-- blocks/day (6d/wk)</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Days Left</div>
+            <div class="k-val" id="daysLeft">--</div>
+            <div class="k-sub" id="weeksLeft">-- weeks</div>
+          </div>
+        </div>
+
+        <div class="deadlines">
+          <div><strong>Registration Portal:</strong><br><span id="portalTxt">MyUSMLE (NBME)</span></div>
+          <div><strong>2026–2027 Exam Fee:</strong><br><span id="feeTxt">$695 Step 1 fee</span></div>
+          <div><strong>Test-Day Format:</strong><br><span>280 Qs • 7×60m Blocks (8h)</span></div>
+        </div>
+
+        <h2>3. Official USMLE Organ-System Study Allocation (High → Low Yield)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Official USMLE Organ-System Bucket</th>
+              <th>Weight</th>
+              <th>Yield</th>
+              <th>Target Hrs</th>
+              <th>Share</th>
+            </tr>
+          </thead>
+          <tbody id="systemTable"></tbody>
+        </table>
+
+        <div id="discBox" class="disc-box">
+          <strong>Integrative Discipline Reality Check (Cross-System):</strong> Pathology (<strong>45–55%</strong> — single biggest lever), Physiology (<strong>30–40%</strong>), Nutrition (15–20%), Anatomy/Embryology (10–20%), Micro &amp; Pharm (10–20% each), Behavioral Sciences (10–15%), Biochem/Histology/Immunology (5–15% each), Genetics (5–10%).
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <h3>Want All 17 First Aid Rows, UWorld/AMBOSS Block Logs &amp; NBME ±4-Pt Charts Pre-Built?</h3>
+        <p>Get the <strong>USMLE Step 1 2027 Pass/Fail Systems &amp; First-Aid Command Center (Notion Free + Excel)</strong> with dynamic Priority Score math, spaced-repetition Mistake &amp; Anki Log, NBME Forms 26–34 + Free 120 Pass-Safety Tracker, and the 10-Week Dedicated Playbook — or grab the free 2-page checklist first.</p>
+      </div>
+      <div class="btn-col">
+        <a class="btn btn-primary" href="https://grumpster21.gumroad.com/l/usmle-step1-2027-command-center" target="_blank" rel="noopener">Get Full Step 1 Study OS ($29)</a>
+        <a class="btn btn-secondary" href="https://grumpster21.gumroad.com/l/usmle-step1-2027-readiness-checklist" target="_blank" rel="noopener">Download Free Readiness Checklist ($0+)</a>
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="card">
+        <h3>Why the ±4-Point NBME EPC Floor Matters</h3>
+        <p>USMLE Step 1 is Pass/Fail with an underlying 196 passing standard (~60% correct). Because individual NBME CBSSA forms fluctuate by roughly ±4 percentage points, hitting 2–3 consecutive forms at 65–70%+ EPC (keeping your low-end floor safely above 61%) plus a timed Free 120 ≥ 70% gives strong pass confidence.</p>
+      </div>
+      <div class="card">
+        <h3>2026–2027 NBME vs. FSMB Portal Split</h3>
+        <p>Effective January 2026, US/Canadian LCME and COCA students register through NBME's MyUSMLE Portal ($695), while international medical graduates (IMGs) outside the US apply through FSMB's USMLE Portal ($695 + $210 international region fee where applicable), following the transition of USMLE services from ECFMG to FSMB.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Independent study calculator by grumpster21. Not affiliated with, endorsed by, or sponsored by NBME, FSMB, or USMLE.</span>
+      <span>100% client-side • No account or personal email required</span>
+    </footer>
+  </div>
+
+  <script>
+    const SYSTEMS = [
+      { name: "Reproductive & Endocrine Systems", band: "12–16%", mid: 14, tier: "Tier 1" },
+      { name: "Respiratory & Renal/Urinary Systems", band: "11–15%", mid: 13, tier: "Tier 1" },
+      { name: "Behavioral Health & Nervous / Special Senses", band: "10–14%", mid: 12, tier: "Tier 1" },
+      { name: "Blood & Lymphoreticular / Immune Systems", band: "9–13%", mid: 11, tier: "Tier 2" },
+      { name: "Musculoskeletal, Skin & Subcutaneous Tissue", band: "8–12%", mid: 10, tier: "Tier 2" },
+      { name: "Multisystem Processes & Disorders", band: "8–12%", mid: 10, tier: "Tier 2" },
+      { name: "Cardiovascular System", band: "7–11%", mid: 9, tier: "Tier 3" },
+      { name: "Gastrointestinal System", band: "6–10%", mid: 8, tier: "Tier 3" },
+      { name: "Social Sciences: Communication & Interpersonal", band: "6–9%", mid: 7.5, tier: "Tier 3" },
+      { name: "Biostatistics & Epidemiology / Population Health", band: "4–6%", mid: 5, tier: "Fast Win" },
+      { name: "Human Development (Normal Age-Related)", band: "1–3%", mid: 2, tier: "Fast Win" }
+    ];
+
+    const examDate = document.getElementById("examDate");
+    const pathway = document.getElementById("pathway");
+    const qbankRem = document.getElementById("qbankRem");
+    const weeklyHrs = document.getElementById("weeklyHrs");
+    const nbme1 = document.getElementById("nbme1");
+    const nbme2 = document.getElementById("nbme2");
+    const nbme3 = document.getElementById("nbme3");
+    const free120 = document.getElementById("free120");
+    const discToggle = document.getElementById("discToggle");
+
+    function update() {
+      const dt = new Date(examDate.value + "T08:00:00");
+      const now = new Date();
+      const days = Math.max(1, Math.ceil((dt - now) / 86400000));
+      const weeks = Math.max(1, +(days / 7).toFixed(1));
+      const studyDays = Math.max(1, Math.round(weeks * 6)); // 6 study days/wk
+
+      const qRem = +qbankRem.value;
+      const wHrs = +weeklyHrs.value;
+      const f120 = +free120.value;
+      const n1 = +nbme1.value || 0;
+      const n2 = +nbme2.value || 0;
+      const n3 = +nbme3.value || 0;
+
+      document.getElementById("qbankRemVal").textContent = qRem.toLocaleString() + " Qs";
+      document.getElementById("weeklyHrsVal").textContent = wHrs + " hrs/wk";
+      document.getElementById("free120Val").textContent = f120 + "%";
+
+      const avg = +((n1 + n2 + n3) / 3).toFixed(1);
+      const floor = +(avg - 4).toFixed(1);
+      const dailyQs = Math.ceil(qRem / studyDays);
+      const dailyBlocks = +(dailyQs / 40).toFixed(1);
+      const totalDedicatedHrs = Math.round(weeks * wHrs);
+
+      document.getElementById("avgEpc").textContent = avg + "%";
+      document.getElementById("lowFloor").textContent = floor + "%";
+      document.getElementById("dailyQs").textContent = dailyQs + " Qs";
+      document.getElementById("dailyBlocks").textContent = dailyBlocks + " × 40-Q blocks/day";
+      document.getElementById("daysLeft").textContent = days;
+      document.getElementById("weeksLeft").textContent = weeks + " wks (" + totalDedicatedHrs + "h)";
+
+      if (pathway.value === "us") {
+        document.getElementById("portalTxt").textContent = "MyUSMLE Portal (NBME)";
+        document.getElementById("feeTxt").textContent = "$695 Step 1 fee";
+      } else {
+        document.getElementById("portalTxt").textContent = "FSMB USMLE Portal (IMG)";
+        document.getElementById("feeTxt").textContent = "$695 + $210 region fee";
+      }
+
+      const pill = document.getElementById("safetyPill");
+      if (avg >= 68 && floor >= 62 && f120 >= 70) {
+        pill.className = "status-pill ok";
+        pill.textContent = `Go — Strong Pass-Safety (${avg}% Avg EPC • ${floor}% ±4-pt Floor • ${f120}% Free 120)`;
+      } else if (avg >= 65 && floor >= 61) {
+        pill.className = "status-pill warn";
+        pill.textContent = `Borderline Pass-Safe (${avg}% Avg EPC • ${floor}% Floor) — Confirm with Timed Free 120 ≥ 70%`;
+      } else {
+        pill.className = "status-pill bad";
+        pill.textContent = `Delay / Remediate (${avg}% Avg EPC • ${floor}% Floor) — Target ≥ 65–70% EPC on 2–3 NBMEs first`;
+      }
+
+      const totalMid = SYSTEMS.reduce((a, s) => a + s.mid, 0);
+      const tbody = document.getElementById("systemTable");
+      tbody.innerHTML = SYSTEMS.map(s => {
+        const hrs = Math.round(totalDedicatedHrs * (s.mid / totalMid));
+        return `<tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.band}</td>
+          <td><span class="tier">${s.tier}</span></td>
+          <td><strong>${hrs}h</strong></td>
+          <td><div class="bar-bg"><div class="bar-fill" style="width:${Math.round(s.mid / 14 * 100)}%"></div></div></td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("discBox").style.display = discToggle.checked ? "block" : "none";
+    }
+
+    [examDate, pathway, qbankRem, weeklyHrs, nbme1, nbme2, nbme3, free120, discToggle].forEach(el => {
+      el.addEventListener("input", update);
+      el.addEventListener("change", update);
+    });
+    update();
+  </script>
+</body>
+</html>
